@@ -42,3 +42,9 @@ class StellarBurgersAPI:
     def get_ingredients(self):
         url = f"{self.BASE_URL}/ingredients"
         return requests.get(url)
+
+    @allure.step("Удалить пользователя")
+    def delete_user(self, user_data):
+        user_id = user_data.get("id")  # или другой ключ
+        response = requests.delete(f"{self.BASE_URL}/users/{user_id}")
+        return response

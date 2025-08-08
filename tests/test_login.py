@@ -1,9 +1,12 @@
 import allure
 from helpers.assertions import assert_response_status, assert_success_response, assert_error_message
+from helpers.response_messages import AuthError
+
 
 
 @allure.feature("Логин пользователя")
 class TestUserLogin:
+
     @allure.title("Логин под существующим пользователем")
     def test_login_valid_credentials_success(self, api_client, registered_user):
         credentials = {
@@ -26,4 +29,4 @@ class TestUserLogin:
         response = api_client.login_user(credentials)
 
         assert_response_status(response, 401)
-        assert_error_message(response, "email or password are incorrect")
+        assert_error_message(response, AuthError.INVALID_CREDENTIALS.value)
